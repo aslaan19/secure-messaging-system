@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Messaging System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Secure Messaging System</h1>
+            <p>AES-GCM Encryption & RSA Digital Signatures</p>
+        </header>
+
+        <!-- User Selection -->
+        <section class="card">
+            <h2>👤 User Management</h2>
+            <div class="form-group">
+                <input type="text" id="newUsername" placeholder="Enter username">
+                <button onclick="createUser()">Register User</button>
+            </div>
+            <div class="form-group">
+                <label>Current User:</label>
+                <select id="currentUser" onchange="loadInbox()">
+                    <option value="">Select user...</option>
+                </select>
+                <button onclick="loadUsers()">Refresh</button>
+            </div>
+        </section>
+
+        <!-- Send Message -->
+        <section class="card">
+            <h2>📤 Send Encrypted Message</h2>
+            <div class="form-group">
+                <label>Recipient:</label>
+                <select id="recipient">
+                    <option value="">Select recipient...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message:</label>
+                <textarea id="messageInput" rows="4" placeholder="Enter your secret message..."></textarea>
+            </div>
+            <button onclick="sendMessage()" class="primary">🔒 Encrypt, Sign & Send</button>
+            
+            <div id="encryptionDetails" class="details hidden">
+                <h3>Encryption Details:</h3>
+                <pre id="encryptionOutput"></pre>
+            </div>
+        </section>
+
+        <!-- Inbox -->
+        <section class="card">
+            <h2>📥 Inbox</h2>
+            <button onclick="loadInbox()">🔄 Refresh Inbox</button>
+            <div id="inbox" class="inbox">
+                <p class="empty">Select a user to view messages</p>
+            </div>
+        </section>
+
+        <!-- Manual Crypto Operations -->
+        <section class="card">
+            <h2>🔧 Manual Crypto Operations</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('encrypt')">Encrypt</button>
+                <button class="tab" onclick="showTab('decrypt')">Decrypt</button>
+                <button class="tab" onclick="showTab('sign')">Sign</button>
+                <button class="tab" onclick="showTab('verify')">Verify</button>
+            </div>
+
+            <div id="encrypt-tab" class="tab-content active">
+                <div class="form-group">
+                    <label>Plaintext:</label>
+                    <textarea id="encryptPlaintext" rows="3" placeholder="Text to encrypt..."></textarea>
+                </div>
+                <button onclick="manualEncrypt()">Encrypt</button>
+                <pre id="encryptResult" class="result"></pre>
+            </div>
+
+            <div id="decrypt-tab" class="tab-content">
+                <div class="form-group">
+                    <label>Ciphertext (base64):</label>
+                    <input type="text" id="decryptCiphertext" placeholder="Ciphertext...">
+                </div>
+                <div class="form-group">
+                    <label>Nonce (base64):</label>
+                    <input type="text" id="decryptNonce" placeholder="Nonce...">
+                </div>
+                <div class="form-group">
+                    <label>Timestamp:</label>
+                    <input type="number" id="decryptTimestamp" placeholder="Timestamp...">
+                </div>
+                <button onclick="manualDecrypt()">Decrypt</button>
+                <pre id="decryptResult" class="result"></pre>
+            </div>
+
+            <div id="sign-tab" class="tab-content">
+                <div class="form-group">
+                    <label>Message to Sign:</label>
+                    <textarea id="signMessage" rows="3" placeholder="Message..."></textarea>
+                </div>
+                <button onclick="manualSign()">Sign</button>
+                <pre id="signResult" class="result"></pre>
+            </div>
+
+            <div id="verify-tab" class="tab-content">
+                <div class="form-group">
+                    <label>Message:</label>
+                    <textarea id="verifyMessage" rows="2" placeholder="Original message..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Signature (base64):</label>
+                    <input type="text" id="verifySignature" placeholder="Signature...">
+                </div>
+                <div class="form-group">
+                    <label>Sender ID:</label>
+                    <input type="text" id="verifySender" placeholder="Sender username...">
+                </div>
+                <button onclick="manualVerify()">Verify</button>
+                <pre id="verifyResult" class="result"></pre>
+            </div>
+        </section>
+
+        <!-- Security Logs -->
+        <section class="card">
+            <h2>🛡️ Security Logs</h2>
+            <button onclick="loadSecurityLogs()">Load Logs</button>
+            <div id="securityLogs" class="logs">
+                <p class="empty">Click to load security events</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
